@@ -1,0 +1,1 @@
+This manual is made from [docs/wiki](https://github.com/squeedledorf/viewport-avatar-toolset/tree/main/docs/wiki) in the repository; changes go there. VATs can download it for offline reading: **Help → Download the Manual for Offline Reading**.
