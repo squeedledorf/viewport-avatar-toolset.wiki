@@ -35,6 +35,7 @@
 - [Pose library](pose-library)
 - [Posing](posing)
 - [Reference images](reference-images)
+- [Resize skeleton](resize-skeleton)
 - [Target ghost](target-ghost)
 - [Time editing](time-editing)
 
