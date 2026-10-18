@@ -9,7 +9,8 @@ tests and benchmarks; `--data-dir` and file names are also useful day to day.
 vats [options] [files]
 ```
 
-On Windows the program is `bin\vats.exe`. Options and files are handled from left to right, after
+`vats` is `ViewportAvatarToolset.AppImage` on Linux and `%LocalAppData%\ViewportAvatarToolset\current\vats.exe` on
+Windows (in the portable copy, `current\vats.exe`). Options and files are handled from left to right, after
 the window and the skeleton have loaded; `--data-dir` and `--library-dir` are read first, before
 anything loads.
 
@@ -86,6 +87,7 @@ vats walk.vat --frame 12 --select mPelvis
 | `--bench <seconds>` | Plays the animation with vsync off, times each part of the frame for `<seconds>`, prints the results and quits. See [Command line: Benchmarks](command-line#benchmarks). |
 | `--help`, `-h` | Prints a short list of the options and quits, without opening a window. |
 | `--version` | Prints the version and quits, without opening a window. |
+| `--update <log>` | An installed copy only: looks for a new version, downloads it and puts it in place once VATs has quit, without opening a window, writing each step to `<log>`. A way to test an update; **Help → Check for Updates...** is the usual one. |
 
 Starter pose slugs: body poses `body-stand`, `body-hips`, `body-arms-crossed`, `body-thinking`,
 `body-wave`, `body-sit`, `body-contrapposto`; hand poses include `hand-relaxed`, `hand-rest`,
@@ -124,10 +126,12 @@ vats --data-dir /tmp/vats-shot --size 1200x1000 examples/graph-basics.vat --fram
 ### Worked example: a scripted screenshot
 
 The help's example projects are installed with VATs, in `help/examples/` next to `data/` and `assets/`
-(`share/viewport-avatar-toolset/` in the release folder, `docs/wiki/` in the source tree).
+(`%LocalAppData%\ViewportAvatarToolset\current\` on Windows; inside the AppImage on Linux, where
+`./ViewportAvatarToolset.AppImage --appimage-extract` unpacks them into `squashfs-root/usr/bin/`; `docs/wiki/` in the
+source tree).
 
-1. From the VATs folder, run
-   `bin/vats --data-dir /tmp/vats-shot --size 1200x1000 share/viewport-avatar-toolset/help/examples/graph-basics.vat --frame 22 --select mElbowRight --window graph --screenshot wave.png`
+1. On Windows, from Command Prompt in `%LocalAppData%\ViewportAvatarToolset\current`, run
+   `vats.exe --data-dir %TEMP%\vats-shot --size 1200x1000 help\examples\graph-basics.vat --frame 22 --select mElbowRight --window graph --screenshot wave.png`
 2. The window opens for a moment and closes by itself; nothing is asked and nothing is saved to your own
    settings.
 3. `wave.png` has the window's size, 1200 × 1000 at 100% display scale, and shows the picture below: the arm-wave example at frame 22 with

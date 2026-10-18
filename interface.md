@@ -254,7 +254,7 @@ Greyed entries can't run right now; hover one to see why. **F3** opens the same 
 | **Select** | **Select All**, **Select Keyed on Frame**, **Select All Keyed**, **Select None**, parent, child and siblings |
 | **Tools** | the four tools, the axes, IK and pins, **Clean Up Foot Sliding...**, **Loop Tools**, **Hand Poser**, **Dynamics...**, **Idle Layer...**, **Overlap...**, **Auto-Balance...**, **Jump Arc...**, **Ragdoll...**, **Face...**, **Actors (Couples and Groups)...**, **Motion Capture...**, **Split Dance at Beats...**, **Animation Check...**, **Motion Quality...**, **Priority Planner...** |
 | **Rig** | **Map Rig to Second Life...** (see [Rig any model](rig-any-model)), **Rig a Model from Scratch...**, **Paint Weights...** (see [Rig a model from scratch](rig-from-scratch)), **Edit Limits**, **Suggest Joint Limits...** (see [Joint limits](joint-limits)), **Joint Offset Inspector...** |
-| **Help** | **Help Contents**, **Tutorials**, **Controls**, **Welcome**, **About Viewport Avatar Toolset** |
+| **Help** | **Help Contents**, **Tutorials**, **Controls**, **Welcome**, **Check for Updates...** (see [Installation: Updating](installation#updating)), **About Viewport Avatar Toolset** |
 
 Choosing a command in a menu closes it, sub-menus and all; so does **Esc** or a click anywhere outside it. Settings
 inside a menu, such as the **Onion Skin** sliders or **Treadmill → Custom speed**, keep it open while you change them.

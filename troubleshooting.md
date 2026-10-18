@@ -16,13 +16,13 @@ with status 1.
 | **OpenGL 3.3 is not available** | The driver offers only an older OpenGL, or none. Common in virtual machines and some remote-desktop sessions. | Update the graphics driver, or run VATs on the machine itself. On Windows, Mesa's software `opengl32.dll` placed next to `vats.exe` works, slowly. |
 | **OpenGL function missing** | The driver claims OpenGL 3.3 but lacks a function VATs needs; the message names it. | Update the graphics driver. |
 | **Could not start the 3D view** | The driver rejected the 3D view's shaders or offscreen targets; the message gives the driver's reason. | Update the graphics driver. |
-| **Could not load the Second Life skeleton** | The skeleton data beside the program is missing or damaged. | Unpack the archive again, keeping `bin/` and `share/` together; see [Installation](installation). |
+| **Could not load the Second Life skeleton** | The skeleton data beside the program is missing or damaged. | Install VATs again; see [Installation](installation). |
 
 On Linux, SDL picks Wayland or X11 by itself. To force one, set `SDL_VIDEO_DRIVER`:
 
 ```
-SDL_VIDEO_DRIVER=x11 bin/vats
-SDL_VIDEO_DRIVER=wayland bin/vats
+SDL_VIDEO_DRIVER=x11 ./ViewportAvatarToolset.AppImage
+SDL_VIDEO_DRIVER=wayland ./ViewportAvatarToolset.AppImage
 ```
 
 ## Speed and CPU use
@@ -84,8 +84,9 @@ To test without touching your data, start VATs with `--data-dir` and an empty fo
 
 ### Worked example: a clean start
 
-1. Quit VATs and start it from a terminal with an empty folder: `bin/vats --data-dir /tmp/vats-fresh`
-   on Linux, `bin\vats.exe --data-dir %TEMP%\vats-fresh` on Windows. The folder is created.
+1. Quit VATs and start it from a terminal with an empty folder: `./ViewportAvatarToolset.AppImage --data-dir
+   /tmp/vats-fresh` on Linux, `"%LocalAppData%\ViewportAvatarToolset\current\vats.exe" --data-dir %TEMP%\vats-fresh`
+   on Windows. The folder is created.
 2. The Welcome window opens, the panels are in their default layout and the Inventory's libraries are
    empty: every setting is a default, whatever your own settings say.
 3. Open **Edit → Preferences...**, set **Colour theme** to **Studio Grey** and quit. The folder now holds a
@@ -101,10 +102,10 @@ See [Projects and files: Recovering after a crash](projects-and-files#recovering
 
 VATs keeps no log file. It prints warnings and errors to standard error:
 
-- Linux: start `bin/vats` from a terminal, or save the output with
-  `bin/vats 2> vats-log.txt`.
+- Linux: start `./ViewportAvatarToolset.AppImage` from a terminal, or save the output with
+  `./ViewportAvatarToolset.AppImage 2> vats-log.txt`.
 - Windows: VATs has no console window. From Command Prompt, run
-  `bin\vats.exe 2> vats-log.txt` to save the output to a file.
+  `"%LocalAppData%\ViewportAvatarToolset\current\vats.exe" 2> vats-log.txt` to save the output to a file.
 
 Messages you may see there include `ignoring unknown argument <arg>`, `unknown preset <name>`,
 `no built-in pose <slug>` (from the [Command line](command-line)) and `starter props: <reason>` when the starter

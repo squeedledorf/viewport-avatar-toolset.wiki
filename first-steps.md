@@ -18,7 +18,8 @@ to compare.
 
 ### 1. Start VATs
 
-Run `bin/vats` (Linux) or `bin\vats.exe` (Windows); see [Installation](installation). The first time, the **Welcome to Viewport
+Start **Viewport Avatar Toolset** from the Start menu (Windows) or run `ViewportAvatarToolset.AppImage` (Linux); see
+[Installation](installation). The first time, the **Welcome to Viewport
 Avatar Toolset** window opens; its **First Steps** button opens this page in the **Help** window (**F1** opens it any
 time). Close the Welcome window with **Close**.
 
