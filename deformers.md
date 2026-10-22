@@ -34,6 +34,7 @@ the right leg, and moving a bone sideways changes nothing.
 | **End at rest** | Adds a frame after the last with every moved bone back at its rest position. | The shape is meant only while the animation plays: a gag, a stretch that snaps back. Not for loops. |
 | **Hold without sinking** | Adds `mSkull` position keys that keep the height as it was on every frame. | The shape is meant to stay on: a deformer someone wears. |
 | **Also export an undeformer** | Writes a second, short animation that puts the same bones back. | Whatever stays on needs a way back: give it with the deformer. Also the way back from a looping deformer. |
+| **File → Export Silent Rig for SL...** | The same joint positions in a rigged mesh with one hidden triangle, height held. | The shape is the avatar's for as long as it is worn: a mech, a giant, a creature. See [Deformers: A silent rig instead of a deformer](deformers#a-silent-rig-instead-of-a-deformer). |
 | Build it on the spine | Move `mSpine1` to `mSpine4` instead of `mTorso` and `mChest`. | A longer torso or body. Nothing to counter: the height never reads the spine. |
 
 **Hold without sinking** with an undeformer is the usual pair for a deformer that stays on. **End at rest** with
@@ -105,6 +106,29 @@ Rest is the skeleton's own position (SL Default), or your avatar's joint positio
 Moving them up makes the body longer above them, and the height never reads them, so the wearer does not sink and
 nothing needs countering. When position keys on `mTorso` or `mChest` make the avatar taller, the check's finding
 says so. There is no spine bone above the chest: a longer neck needs **Hold without sinking**.
+
+### A silent rig instead of a deformer
+
+A deformer animation can be undone by **Reset Skeleton**, by another animation's position keys and by anything
+that resets the bones. A *silent rig* carries the same joint positions in a rigged mesh with nothing to see: worn,
+it reshapes the skeleton for as long as it is worn, needs no undeformer and takes no animation slot, and ordinary
+animations and AOs (rotations only) keep the shape. Mechs, giants and creatures are often built this way.
+
+1. Pose the joint positions with the **Move Tool** at one frame, on your worn mech or body in the viewer (with
+   **Mirror** on, one side does both). Only positions count: rotations and the hip's own travel are left out.
+2. Choose **File → Export Silent Rig for SL...** at that frame. It writes a `.dae` with one 4 mm triangle inside the
+   pelvis, weighted to `mPelvis`, and a position for every joint and collision volume you moved (and, with **Bake
+   shape: Your avatar**, the ones your worn mesh moves).
+3. Upload it in the viewer's mesh uploader with **Include skin weight** and **Include joint positions** ticked, then
+   wear it.
+
+The height is held as **Hold without sinking** holds it, on the **Bake shape**'s scales: `mSkull` goes down by the
+growth ÷ (√2 × head scale), the head scale `0.925` on **SL Default**, your own with **Your avatar**. The status bar
+says how far. With **Bake shape: Your avatar**, the joint positions your worn mesh already has are kept and yours added to
+them.
+
+> **Note:** A silent rig and a mesh you wear that sets the same joints compete; the viewer applies one of them. Take
+> the silent rig off to get your shape back.
 
 ## Tutorial: a neck that stays long
 
